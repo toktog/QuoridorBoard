@@ -1,0 +1,119 @@
+
+/* =========================================
+   qb EFFECTS
+   Board colors, highlights, and path display
+   ========================================= */
+
+/* Highlighted elements */
+.qb_highlighted {
+	border-color: #54D3EB;
+}
+
+/* Gray walls */
+.qb_gwall {
+	background-color: #A39B8A;
+}
+
+.qb_gwall2 {
+	background-color: rgba(94, 86, 79, 0.6);
+}
+
+/* Path distance numbers */
+.qb_path_distance {
+	position: absolute;
+	text-align: center;
+	color: #534B44;
+	display: flex;
+	/*align-items: center;*/
+	justify-content: center;
+	padding-top: 12px !important;
+}
+
+/* No available path */
+.qb_no_path {
+	color: red;
+	font-weight: bold;
+}
+
+/* Light board squares */
+.qb_board_grid.qb_board_light {
+	background-color: #ffffff10;
+}
+
+/* Dark board squares */
+.qb_board_grid.qb_board_dark {
+	background-color: #00000010;
+}
+
+/* Top row (green goal) */
+.qb_board_grid.qb_board_top_row {
+	background-color: #9ADA6944;
+}
+
+/*
+.qb_board_grid.qb_board_top_row:nth-child(odd) {
+	background-color: #9ADA6911;
+}
+*/
+
+/* Bottom row */
+.qb_board_grid.qb_board_bottom_row {
+	background-color: #E56D5F44;
+}
+
+/*
+.qb_board_grid.qb_board_bottom_row:nth-child(odd) {
+	background-color: #E56D5FFF;
+}
+*/
+
+/* =========================================
+   SHORTEST PATH INDICATORS
+   ========================================= */
+
+/* Shared dot: centered, half the size of the square */
+.qb_board_grid2.qb_shortest_path_white::before,
+.qb_board_grid2.qb_shortest_path_black::after {
+	content: '';
+	position: absolute;
+	top: 25%;
+	left: 25%;
+	width: 50%;
+	height: 50%;
+	border-radius: 50%;
+	pointer-events: none;
+	box-sizing: border-box;
+}
+
+/* White's shortest path */
+.qb_board_grid2.qb_shortest_path_white::before {
+	background-color: rgba(154, 218, 105, 0.3);
+}
+
+/* Black's shortest path */
+/*
+.qb_board_grid2.qb_shortest_path_black::after {
+	background-color: rgba(104, 68, 59, 0.55);
+}
+*/
+
+/* Black's shortest path: dashed outline only */
+.qb_board_grid2.qb_shortest_path_black::after {
+	background-color: transparent;
+	border: 2px dashed rgba(229, 109, 95, 0.9);
+}
+
+/* =========================================
+   LAYERING
+   ========================================= */
+
+/* Contain z-index values inside the board */
+.qb_inner_gameboard {
+	z-index: 0;
+}
+
+/* Dots sit at level 1 */
+.qb_board_grid2.qb_shortest_path_white::before,
+.qb_board_grid2.qb_shortest_path_black::after {
+	z-index: 1;
+}

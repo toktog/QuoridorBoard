@@ -1,0 +1,31 @@
+.qb_textfield {
+	margin-top: 15px !important;
+} 
+
+.qb_b_record_on {
+	background-color: #D76969;
+}
+.qb_b_record_on:hover{
+	background-color: #E17878;
+}
+.qb_b_record_on:active{
+	background-color: #EB8484;
+}
+
+.qb_textfield {
+	position: absolute;
+}
+
+/* Contain the z-index values inside the board */
+.qb_inner_gameboard {
+	z-index: 0;
+}
+
+
+/* Wall count container */
+.qb_info_white_num,
+.qb_info_black_num {
+    display: flex;
+    align-items: center;
+    gap: 0.1em;
+}
